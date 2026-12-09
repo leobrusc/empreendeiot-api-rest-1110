@@ -16,8 +16,7 @@ class TestApiRestAluno1110(unittest.TestCase):
         data = response.get_json()
         self.assertEqual(data["status"], "ok")
 
-        # Falha proposital para demonstrar a barreira de CI.
-        self.assertEqual(data["aluno_id"], "0000")
+        self.assertEqual(data["aluno_id"], "1110")
 
         self.assertEqual(data["service"], "api-rest-aluno-1110")
 
