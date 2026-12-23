@@ -17,6 +17,9 @@ COPY --chown=appuser:appuser app.py .
 COPY --chown=appuser:appuser storage.py .
 COPY --chown=appuser:appuser consumidor.py .
 COPY --chown=appuser:appuser simulador_iot.py .
+COPY --chown=appuser:appuser worker_main.py .
+COPY --chown=appuser:appuser iot/ ./iot/
+COPY --chown=appuser:appuser messaging/ ./messaging/
 
 # Permitir persistência do banco SQLite pelo usuário da aplicação
 RUN mkdir -p /app/data \

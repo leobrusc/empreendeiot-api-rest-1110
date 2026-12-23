@@ -1,0 +1,57 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: empreendeiot-rabbitmq-1110
+    hostname: rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-iot_user}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Defina RABBITMQ_PASSWORD no arquivo .env}
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  api:
+    build: .
+    image: empreendeiot-api:1110
+    container_name: empreendeiot-api-1110
+    restart: unless-stopped
+    command: ["python", "app.py"]
+    environment:
+      DB_PATH: /app/data/iot_pipeline.db
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - sqlite_data:/app/data
+
+  worker:
+    build: .
+    image: empreendeiot-api:1110
+    container_name: empreendeiot-worker-1110
+    restart: unless-stopped
+    command: ["python", "worker_main.py"]
+    environment:
+      DB_PATH: /app/data/iot_pipeline.db
+      RABBITMQ_USER: ${RABBITMQ_USER:-iot_user}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?Defina RABBITMQ_PASSWORD no arquivo .env}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      MAX_ATTEMPTS: "3"
+      RETRY_DELAY_MS: "5000"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    volumes:
+      - sqlite_data:/app/data
+
+volumes:
+  rabbitmq_data:
+  sqlite_data:

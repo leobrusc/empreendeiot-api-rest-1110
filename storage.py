@@ -1,8 +1,16 @@
+import os
 import json
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parent / "iot_pipeline.db"
+DB_PATH = Path(
+    os.getenv(
+        "DB_PATH",
+        str(Path(__file__).resolve().parent / "iot_pipeline.db")
+    )
+)
+
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 
 def conectar():

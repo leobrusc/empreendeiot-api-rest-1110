@@ -1,5 +1,6 @@
-# Ambiente virtual
+# Ambientes virtuais
 .venv/
+venv/
 
 # Python
 __pycache__/
@@ -10,20 +11,20 @@ __pycache__/
 .env
 .env.*
 
-# Testes e cache
+# Testes e ferramentas de qualidade
 .pytest_cache/
+.mypy_cache/
 .coverage
 htmlcov/
 
-# Arquivos temporários
+# Arquivos temporários e backups
 *.log
+*.bak
 .DS_Store
 
-# Banco de dados SQLite e arquivos auxiliares
+# Banco de dados SQLite
 *.db
 *.db-shm
 *.db-wal
-
-# Artefatos Python
-__pycache__/
-*.py[cod]
+*.sqlite
+*.sqlite3

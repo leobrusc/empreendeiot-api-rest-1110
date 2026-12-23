@@ -27,4 +27,4 @@ jobs:
           pip install -r requirements.txt
 
       - name: Executar testes automatizados
-        run: python -m unittest -v
+        run: python -m unittest discover -v
