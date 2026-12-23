@@ -18,3 +18,12 @@ htmlcov/
 # Arquivos temporários
 *.log
 .DS_Store
+
+# Banco de dados SQLite e arquivos auxiliares
+*.db
+*.db-shm
+*.db-wal
+
+# Artefatos Python
+__pycache__/
+*.py[cod]

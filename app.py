@@ -1,5 +1,7 @@
 from flask import Flask, jsonify, request
 
+import storage
+
 app = Flask(__name__)
 
 ALUNO_ID = "1110"
@@ -47,5 +49,18 @@ def update_device(device_id):
     }), 200
 
 
+@app.route("/api/v1/pipeline/summary", methods=["GET"])
+def pipeline_summary():
+    resumo = storage.obter_resumo()
+
+    return jsonify({
+        "status": "success",
+        "service": SERVICE_NAME,
+        "aluno_id": ALUNO_ID,
+        "pipeline": resumo
+    }), 200
+
+
 if __name__ == "__main__":
+    storage.inicializar_banco()
     app.run(host="0.0.0.0", port=8080, debug=False)
