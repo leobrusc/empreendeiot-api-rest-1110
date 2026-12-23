@@ -52,12 +52,14 @@ def update_device(device_id):
 @app.route("/api/v1/pipeline/summary", methods=["GET"])
 def pipeline_summary():
     resumo = storage.obter_resumo()
+    agregacoes = storage.obter_agregacoes()
 
     return jsonify({
         "status": "success",
         "service": SERVICE_NAME,
         "aluno_id": ALUNO_ID,
-        "pipeline": resumo
+        "pipeline": resumo,
+        "agregacoes": agregacoes
     }), 200
 
 

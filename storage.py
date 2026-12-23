@@ -80,3 +80,30 @@ def obter_resumo():
             "eventos_processados": total_processados,
             "eventos_dlq": total_dlq
         }
+
+
+def obter_agregacoes(limite_alerta=35.0):
+    with conectar() as conn:
+        resultado = conn.execute("""
+            SELECT
+                COUNT(*) AS total_eventos,
+                ROUND(AVG(temperatura_c), 2) AS temperatura_media,
+                ROUND(AVG(umidade_pct), 2) AS umidade_media,
+                MAX(temperatura_c) AS temperatura_maxima,
+                MIN(temperatura_c) AS temperatura_minima,
+                SUM(
+                    CASE WHEN temperatura_c > ? THEN 1 ELSE 0 END
+                ) AS alertas_temperatura,
+                COUNT(DISTINCT device_id) AS dispositivos_monitorados
+            FROM eventos
+        """, (limite_alerta,)).fetchone()
+
+        return {
+            "total_eventos": resultado["total_eventos"],
+            "temperatura_media_c": resultado["temperatura_media"],
+            "umidade_media_pct": resultado["umidade_media"],
+            "temperatura_maxima_c": resultado["temperatura_maxima"],
+            "temperatura_minima_c": resultado["temperatura_minima"],
+            "alertas_temperatura": resultado["alertas_temperatura"] or 0,
+            "dispositivos_monitorados": resultado["dispositivos_monitorados"]
+        }
