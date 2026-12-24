@@ -51,7 +51,8 @@ O pipeline IoT valida:
 ## 7. Limitações identificadas
 
 - A comunicação local com RabbitMQ não possui TLS configurado.
-- A fila principal não declara dead-letter exchange próprio para mensagens rejeitadas com `requeue=False`.
+- A fila principal declara o exchange `iot.dlx` e a routing key `iot.dead` para encaminhamento automático de mensagens rejeitadas com `requeue=False`.
+- O encaminhamento automático foi validado em teste local com RabbitMQ.
 - A API não implementa autenticação ou autorização para seus endpoints.
 - O ambiente local não representa uma implantação de produção exposta à Internet.
 

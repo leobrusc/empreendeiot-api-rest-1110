@@ -20,7 +20,11 @@ def declarar_topologia(channel):
 
     channel.queue_declare(
         queue=fila_principal,
-        durable=True
+        durable=True,
+        arguments={
+            "x-dead-letter-exchange": exchange_dlx,
+            "x-dead-letter-routing-key": routing_dlq
+        }
     )
 
     channel.queue_declare(

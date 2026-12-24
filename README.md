@@ -18,6 +18,13 @@ A solução possui três serviços:
 
 O SQLite é compartilhado entre API e worker por meio de volume Docker persistente.
 
+### Modos de processamento
+
+- **Batch:** `simulador_iot.py` gera um conjunto de eventos e `consumidor.py` processa o lote localmente, permitindo validar persistência, duplicidade e eventos inválidos.
+- **Streaming:** o RabbitMQ recebe eventos publicados e o `worker_main.py` realiza o consumo assíncrono, com ACK manual, retry, DLQ e reconexão automática.
+
+Os dois modos demonstram estratégias distintas de processamento. O modo Batch é executado localmente e não representa publicação de lote no broker.
+
 ## 3. Tecnologias
 
 - Python 3.12
@@ -129,12 +136,15 @@ Também foram realizados testes de integração com RabbitMQ, incluindo processa
 - Container da aplicação executado com usuário não privilegiado.
 - Persistência dos dados em volumes Docker.
 - Validação de entradas recebidas pela API e pelo pipeline.
+- API sem autenticação ou autorização; acesso restrito ao ambiente local por meio do binding em `127.0.0.1`.
 
 ## 10. Estado da entrega
 
 A implementação e os testes foram executados no ambiente local com Docker Compose.
 
 A publicação em registry externo, implantação em infraestrutura cloud e execução de pipeline remoto de CI/CD não fazem parte das validações locais registradas nesta versão.
+
+O SQLite atende ao cenário demonstrativo local, mas não oferece, nesta arquitetura, alta disponibilidade ou escalabilidade distribuída. Uma implantação de produção exigiria reavaliação do mecanismo de persistência, segurança de acesso e observabilidade.
 
 ## 11. Documentação complementar
 
